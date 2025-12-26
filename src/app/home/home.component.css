@@ -1,0 +1,41 @@
+.container {
+  padding: 2rem;
+  text-align: center;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+table {
+  margin: 1rem auto;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 0.25rem;
+}
+
+input {
+  width: 6rem;
+  padding: 0.25rem;
+}
+
+.col-delete, .row-delete {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.col-delete:hover, .row-delete:hover {
+  opacity: 0.9;
+}

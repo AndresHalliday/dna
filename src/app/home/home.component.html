@@ -1,0 +1,32 @@
+<div class="container">
+    <h1>{{ title }}</h1>
+    <p>{{ message }}</p>
+    <button type="button" (click)="agregarFila()">Agregar fila</button>
+    <button type="button" (click)="agregarColumna()">Agregar columna</button>
+    <form [formGroup]="form" (ngSubmit)="validarSiMutante()">
+        <div formArrayName="matriz">
+            <table>
+                <tbody>
+                  <tr *ngFor="let fila of matriz.controls; let i = index" [formArrayName]="i">
+                      <td *ngFor="let col of getFilaControls(i); let j = index">
+                          <input [formControlName]="j">
+                      </td>
+                      <td>
+                          <button class="row-delete" type="button" (click)="eliminarFila(i)">X</button>
+                      </td>
+                  </tr>
+                </tbody>
+                <tfoot *ngIf="columnCount > 0">
+                    <tr>
+                        <td *ngFor="let ci of columnIndexes; let j = index">
+                            <button class="col-delete" type="button" (click)="eliminarColumna(ci)">X</button>
+                        </td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <button type="submit" >¿Es mutante?</button>
+    </form>
+<h3>{{textoResultadoMutante}}</h3>
+</div>
